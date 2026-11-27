@@ -1,26 +1,33 @@
 ---
+import LanguageSwitch from "./LanguageSwitch.astro";
+import { localeFromPath, localize, localizedHref } from "../data/locales";
 import { navItems, siteLinks } from "../data/siteContent";
 import { newbornBuild } from "../data/newbornBuild";
 const visibleNavItems = newbornBuild.enabled ? [...navItems.slice(0, 2), { label: "Newborn", href: "/newborn/" }, ...navItems.slice(2)] : navItems;
 
-const currentPath = Astro.url.pathname;
+const path = Astro.url.pathname;
+const locale = localeFromPath(path);
+const t = localize(locale);
+const hrefFor = (href: string) => localizedHref(locale, href);
+const currentPath = locale === "en" ? path.slice(3) : path;
 const isActive = (href: string) => href === "/" ? currentPath === "/" : currentPath.startsWith(href);
 const mobileNavItems = visibleNavItems;
 ---
 
-<header class="site-header" aria-label="サイトヘッダー">
-  <a class="site-header__brand" href="/" aria-label="ASAKA Photography トップへ">
+<header class="site-header" aria-label={t("サイトヘッダー", "Site header")}>
+  <a class="site-header__brand" href={hrefFor("/")} aria-label={t("ASAKA Photography トップへ", "ASAKA Photography home")}>
     <img src="/images/brand/asaka-photography-logo-horizontal.png" alt="ASAKA Photography" width="180" height="52" />
   </a>
-  <nav class="site-header__nav site-header__nav--desktop" aria-label="主要ページ">
-    {visibleNavItems.map((item) => <a class:list={[isActive(item.href) && "is-active"]} href={item.href}>{item.label}</a>)}
+  <nav class="site-header__nav site-header__nav--desktop" aria-label={t("主要ページ", "Main navigation")}>
+    {visibleNavItems.map((item) => <a class:list={[isActive(item.href) && "is-active"]} href={hrefFor(item.href)}>{item.label}</a>)}
   </nav>
-  <a class="site-header__line" href={siteLinks.line} target="_blank" rel="noreferrer">LINE相談</a>
+  <a class="site-header__line" href={siteLinks.line} target="_blank" rel="noreferrer">{t("LINE相談", "LINE")}</a>
+  <LanguageSwitch />
   <details class="site-header__mobile-menu">
-    <summary aria-controls="mobile-navigation">メニュー</summary>
-    <nav id="mobile-navigation" class="site-header__menu-panel" aria-label="主要ページ（スマホ）">
+    <summary aria-controls="mobile-navigation">{t("メニュー", "Menu")}</summary>
+    <nav id="mobile-navigation" class="site-header__menu-panel" aria-label={t("主要ページ（スマホ）", "Mobile main navigation")}>
       {mobileNavItems.map((item) => (
-        <a class:list={[isActive(item.href) && "is-active"]} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+        <a class:list={[isActive(item.href) && "is-active"]} href={hrefFor(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
       ))}
     </nav>
   </details>
@@ -34,11 +41,32 @@ const mobileNavItems = visibleNavItems;
     background: transparent;
   }
 
+  @media (min-width: 720px) {
+    .site-header > .site-header__nav--desktop {
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 720px) and (max-width: 839px) {
+    .site-header {
+      gap: 0.5rem;
+      padding-inline: 1rem;
+    }
+
+    .site-header__brand img {
+      width: 130px;
+    }
+
+    .site-header .site-header__nav--desktop {
+      gap: 0.7rem;
+    }
+  }
+
   @media (max-width: 719px) {
     header.site-header {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      column-gap: 0.5rem;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      column-gap: clamp(0.25rem, 1vw, 0.5rem);
     }
 
     .site-header .site-header__brand {
@@ -51,9 +79,14 @@ const mobileNavItems = visibleNavItems;
       grid-row: 1;
     }
 
+    .site-header > .language-switch {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
     .site-header__mobile-menu {
       display: block;
-      grid-column: 3;
+      grid-column: 4;
       grid-row: 1;
       font-family: var(--sans);
       font-size: 0.875rem;

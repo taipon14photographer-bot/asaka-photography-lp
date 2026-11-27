@@ -1,11 +1,16 @@
 ---
 import { getImage, Image } from "astro:assets";
 import mobileHero from "../assets/photos/hero/susuki-sunset-mobile.jpg";
+import { localeFromPath, localizedHref, localize } from "../data/locales";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { newbornBuild } from "../data/newbornBuild";
-import { siteContent, siteLinks } from "../data/siteContent";
+import { getSiteContent, siteLinks } from "../data/siteContent";
 
-const { hero, works, about, voice, finalCta, social } = siteContent;
+const locale = localeFromPath(Astro.url.pathname);
+const t = localize(locale);
+const hrefFor = (href: string) => localizedHref(locale, href);
+
+const { hero, works, about, voice, finalCta, social } = getSiteContent(locale);
 const mobileHeroWebp = await getImage({
   src: mobileHero,
   widths: [480, 640, 960, 1280, 1600],
@@ -38,7 +43,7 @@ const mobileHeroWebp = await getImage({
     </div>
     <div class="hero__content">
       <div class="hero__actions">
-        <a class="button" href={siteLinks.line} target="_blank" rel="noreferrer">LINEで撮影相談する</a>
+        <a class="button" href={siteLinks.line} target="_blank" rel="noreferrer">{t("LINEで撮影相談する", "Ask about a session on LINE")}</a>
       </div>
     </div>
   </section>
@@ -48,11 +53,12 @@ const mobileHeroWebp = await getImage({
       <p class="section-kicker">Works</p>
       <h2 id="top-works-title">{works.title}</h2>
       <p class="lead">{works.body}</p>
+      {locale === "en" && <p>On-location photography in Shizuoka and Izu, Japan. You’re welcome to ask about Yamanashi or Kanagawa, too.</p>}
     </div>
     <div class="page-card-grid works-digest">
       {
         works.preview.map((item) => (
-          <a class="page-card works-digest__item" href={newbornBuild.enabled && item.slug === "newborn" ? "/newborn/" : `/works/#${item.slug}`} data-animate="image-reveal">
+          <a class="page-card works-digest__item" href={hrefFor(newbornBuild.enabled && item.slug === "newborn" ? "/newborn/" : `/works/#${item.slug}`)} data-animate="image-reveal">
             <Image src={item.image} alt={item.alt} width={640} height={640} loading="lazy" decoding="async" style={`object-position: ${item.focus};`} />
             <div class="page-card__body">
               <p class="section-kicker">{item.label}</p>
@@ -62,7 +68,7 @@ const mobileHeroWebp = await getImage({
         ))
       }
     </div>
-    <p class="section-link" data-animate="fade-up"><a href="/works/">撮影事例を見る</a></p>
+    <p class="section-link" data-animate="fade-up"><a href={hrefFor("/works/")}>{t("撮影事例を見る", "Browse the galleries")}</a></p>
   </section>
 
   <section class="section section--paper" aria-labelledby="top-about-title">
@@ -72,13 +78,13 @@ const mobileHeroWebp = await getImage({
       <div class="section-copy">
         {about.body.slice(0, 3).map((line) => <p>{line}</p>)}
       </div>
-      <a class="button button--ghost" href="/about/">撮影への考え方を見る</a>
+      <a class="button button--ghost" href={hrefFor("/about/")}>{t("撮影への考え方を見る", "Read about my approach")}</a>
     </div>
   </section>
 
   <section class="section voice-section" aria-labelledby="top-voice-title">
     <div class="section-head" data-animate="fade-up">
-      <p class="section-kicker">Voice</p>
+      <p class="section-kicker">{t("Voice", "Client stories")}</p>
       <h2 id="top-voice-title">{voice.title}</h2>
       <p class="lead">{voice.body}</p>
     </div>
@@ -87,7 +93,7 @@ const mobileHeroWebp = await getImage({
         voice.items.map((item) => (
           <article class="voice-card" data-animate="fade-up">
             <div class="voice-card__meta">
-              <span class="voice-card__stars" aria-label="5つ星評価">{item.rating}</span>
+              <span class="voice-card__stars" aria-label={t("5つ星評価", "5-star review")}>{item.rating}</span>
               <span class="voice-card__genre">{item.genre}</span>
             </div>
             <h3>{item.title}</h3>
@@ -103,7 +109,7 @@ const mobileHeroWebp = await getImage({
           <strong>{voice.cta.title}</strong>
           <span>{voice.cta.body}</span>
         </p>
-        <a class="button button--ghost" href={siteLinks.line} target="_blank" rel="noreferrer">LINEで相談する</a>
+        <a class="button button--ghost" href={siteLinks.line} target="_blank" rel="noreferrer">{t("LINEで相談する", "Get in touch on LINE")}</a>
       </div>
     </div>
   </section>
@@ -112,16 +118,16 @@ const mobileHeroWebp = await getImage({
     <div class="section-head" data-animate="fade-up">
       <p class="section-kicker">Price</p>
       <h2 id="top-price-title" class="balanced-heading mobile-line-break">
-        <span>プランと料金を、</span><span>先に確認できます。</span>
+        <span>{t("プランと料金を、", "Compare plans ")}</span><span>{t("先に確認できます。", "and pricing.")}</span>
       </h2>
-      <p class="lead">Weddingは比較表で、Maternity / Newborn / Familyも料金ページにまとめています。</p>
-      <a class="button" href="/price/">プランと料金を確認する</a>
+      <p class="lead">{t("Weddingは比較表で、Maternity / Newborn / Familyも料金ページにまとめています。", "Compare wedding plans or see what’s included in maternity, newborn and family sessions.")}</p>
+      <a class="button" href={hrefFor("/price/")}>{t("プランと料金を確認する", "See plans and pricing")}</a>
     </div>
   </section>
 
   <section class="section section--paper" aria-labelledby="top-social-title">
     <div class="section-head" data-animate="fade-up">
-      <p class="section-kicker">SNS</p>
+      <p class="section-kicker">{t("SNS", "Follow along")}</p>
       <h2 id="top-social-title">{social.title}</h2>
       <p class="lead">{social.body}</p>
     </div>
@@ -168,13 +174,13 @@ const mobileHeroWebp = await getImage({
     <div data-animate="fade-up">
       <p class="eyebrow">Contact</p>
       <h2 id="top-contact-title" class="balanced-heading mobile-line-break">
-        <span>大切に残したい時間を、</span><span>聞かせてください。</span>
+        <span>{t("大切に残したい時間を、", "Tell me what ")}</span><span>{t("聞かせてください。", "you’d like to remember.")}</span>
       </h2>
       <p>{finalCta.body}</p>
       <p>{finalCta.note}</p>
     </div>
     <div class="cta-section__actions" data-animate="fade-up">
-      <a class="button" href={siteLinks.line} target="_blank" rel="noreferrer">LINEで撮影について相談する</a>
+      <a class="button" href={siteLinks.line} target="_blank" rel="noreferrer">{t("LINEで撮影について相談する", "Ask about a session on LINE")}</a>
     </div>
   </section>
 </BaseLayout>

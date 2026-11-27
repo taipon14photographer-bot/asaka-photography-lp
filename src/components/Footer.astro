@@ -1,7 +1,13 @@
-<footer class="site-footer" aria-label="フッター">
+---
+import LanguageSwitch from "./LanguageSwitch.astro";
+import { localeFromPath } from "../data/locales";
+const english = localeFromPath(Astro.url.pathname) === "en";
+---
+<footer class="site-footer" aria-label={english ? "Footer" : "フッター"}>
   <div class="site-footer__brand">
     <img src="/images/brand/asaka-photography-logo-horizontal.png" alt="ASAKA Photography" width="180" height="52" />
-    <p>人生の中にある幸せな瞬間を、<br />綺麗に残せる人になりたい</p>
-    <p class="site-footer__area">静岡・伊豆を中心に、山梨・神奈川もご相談いただけます</p>
+    {english ? <p>Photographs that bring you back to the happy moments in your life.</p> : <p>人生の中にある幸せな瞬間を、<br />綺麗に残せる人になりたい</p>}
+    <p class="site-footer__area">{english ? "Sessions mainly in Shizuoka and Izu. Inquiries for Yamanashi and Kanagawa are welcome." : "静岡・伊豆を中心に、山梨・神奈川もご相談いただけます"}</p>
+    <LanguageSwitch />
   </div>
 </footer>

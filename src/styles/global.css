@@ -1552,3 +1552,17 @@ summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+html[lang="en"] .balanced-heading span {
+  display: inline;
+}
+
+html[lang="en"] .hero h1 span,
+html[lang="en"] .button {
+  white-space: normal;
+}
+
+html[lang="en"] .button {
+  min-height: 44px;
+  text-align: center;
+}

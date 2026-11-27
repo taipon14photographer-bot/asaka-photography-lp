@@ -10,11 +10,11 @@ import photo09 from "../assets/photos/newborn-art/art-feet-ring.jpg";
 // U07 print stays unchanged at the user's explicit request for their own child.
 // Keep only the monochrome U01 from the two black-background alternatives.
 export const newbornArtGallery = [
-  { src: photo08, alt: "ニット帽をかぶり、小さなくまのそばで眠る赤ちゃん" },
-  { src: photo03, alt: "白いクッションで眠る赤ちゃんと、淡い緑の葉" },
-  { src: photo01, alt: "大人の手にそっと支えられた赤ちゃんのモノクロ作品" },
-  { src: photo06, alt: "カゴの中で眠り、小さな足をのぞかせる赤ちゃん" },
-  { src: photo04, alt: "おくるみ姿でマタニティマークに小さな手を添える赤ちゃん" },
-  { src: photo09, alt: "柔らかなおくるみからのぞく赤ちゃんの足と指輪" },
-  { src: photo07, alt: "おくるみ姿の赤ちゃんと、エコー写真や思い出の品を添えたカゴ" },
+  { src: photo08, alt: "ニット帽をかぶり、小さなくまのそばで眠る赤ちゃん", altEn: "A newborn in a knit hat asleep beside a small teddy bear" },
+  { src: photo03, alt: "白いクッションで眠る赤ちゃんと、淡い緑の葉", altEn: "A newborn asleep on a white cushion beside pale green leaves" },
+  { src: photo01, alt: "大人の手にそっと支えられた赤ちゃんのモノクロ作品", altEn: "A black-and-white portrait of a newborn supported by adult hands" },
+  { src: photo06, alt: "カゴの中で眠り、小さな足をのぞかせる赤ちゃん", altEn: "A newborn asleep in a basket with tiny feet peeking out" },
+  { src: photo04, alt: "おくるみ姿でマタニティマークに小さな手を添える赤ちゃん", altEn: "A wrapped newborn resting a hand on a Japanese maternity badge" },
+  { src: photo09, alt: "柔らかなおくるみからのぞく赤ちゃんの足と指輪", altEn: "A newborn’s feet and a ring peeking from a soft wrap" },
+  { src: photo07, alt: "おくるみ姿の赤ちゃんと、エコー写真や思い出の品を添えたカゴ", altEn: "A wrapped newborn in a basket with an ultrasound image and keepsakes" },
 ];

@@ -1,22 +1,27 @@
 ---
+import { localeFromPath, localizedHref, localize } from "../data/locales";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { siteContent, siteLinks } from "../data/siteContent";
+import { getSiteContent, siteLinks } from "../data/siteContent";
 
-const { faq } = siteContent;
+const locale = localeFromPath(Astro.url.pathname);
+const t = localize(locale);
+const hrefFor = (href: string) => localizedHref(locale, href);
+
+const { faq } = getSiteContent(locale);
 ---
 
-<BaseLayout title="FAQ | ASAKA Photography" description="静岡・伊豆を中心とした出張撮影のよくある質問。撮影場所、雨天時、子ども撮影、交通費、納品、掲載可否など。">
+<BaseLayout title={t("FAQ | ASAKA Photography", "Photography FAQ | ASAKA Photography")} description={t("静岡・伊豆を中心とした出張撮影のよくある質問。撮影場所、雨天時、子ども撮影、交通費、納品、掲載可否など。", "Answers about photo sessions in Shizuoka and Izu, including locations, rainy weather, photographing children, travel fees, delivery and privacy.")}>
   <section class="page-hero" aria-labelledby="faq-title">
     <div class="page-hero__copy">
       <p class="eyebrow">FAQ</p>
       <h1 id="faq-title" class="balanced-heading mobile-line-break">
-        <span>問い合わせ前の</span><span>小さな不安に。</span>
+        <span>{t("問い合わせ前の", "Questions ")}</span><span>{t("小さな不安に。", "before you book")}</span>
       </h1>
-      <p class="lead">不安があるままでも大丈夫です。よくある質問を確認して、まだ分からないことはLINEで聞いてください。</p>
+      <p class="lead">{t("不安があるままでも大丈夫です。よくある質問を確認して、まだ分からないことはLINEで聞いてください。", "Here are answers to some common questions. If there’s anything else on your mind, feel free to ask on LINE.")}</p>
     </div>
   </section>
 
-  <section class="section section--paper" aria-label="よくある質問">
+  <section class="section section--paper" aria-label={t("よくある質問", "Frequently asked questions")}>
     <div class="faq-list">
       {
         faq.items.map((item) => (
@@ -34,13 +39,13 @@ const { faq } = siteContent;
   <section class="cta-section" aria-labelledby="faq-contact-title">
     <div data-animate="fade-up">
       <p class="eyebrow">Contact</p>
-      <h2 id="faq-contact-title">ここにない不安も、LINEでご相談ください。</h2>
-      <p>相談したからといって、すぐに予約を決める必要はありません。</p>
-      <p>撮影時期や場所が決まっていなくても大丈夫です。残したい時間に合わせて、一緒に考えていきましょう。</p>
+      <h2 id="faq-contact-title">{t("ここにない不安も、LINEでご相談ください。", "Still have a question?")}</h2>
+      <p>{t("相談したからといって、すぐに予約を決める必要はありません。", "You can ask on LINE before committing to a booking.")}</p>
+      <p>{t("撮影時期や場所が決まっていなくても大丈夫です。残したい時間に合わせて、一緒に考えていきましょう。", "Even if you have only a rough idea of when or where, we can work through the details together.")}</p>
     </div>
     <div class="cta-section__actions" data-animate="fade-up">
-      <a class="button button--light" href={siteLinks.line} target="_blank" rel="noreferrer">LINEで相談する</a>
-      <a class="button button--ghost" href="/works/">写真を見る</a>
+      <a class="button button--light" href={siteLinks.line} target="_blank" rel="noreferrer">{t("LINEで相談する", "Get in touch on LINE")}</a>
+      <a class="button button--ghost" href={hrefFor("/works/")}>{t("写真を見る", "Browse the galleries")}</a>
     </div>
   </section>
 </BaseLayout>

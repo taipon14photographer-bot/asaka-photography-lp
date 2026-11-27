@@ -1,7 +1,10 @@
 ---
+import { localeFromPath, localize } from "../../data/locales";
 import { siteLinks } from "../../data/siteContent";
 interface Props { plan?: string; placement?: string; label?: string; ghost?: boolean; }
-const { plan = "not_selected", placement = "page_end", label = "LINEで撮影を相談する", ghost = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = localize(locale);
+const { plan = "not_selected", placement = "page_end", label = t("LINEで撮影を相談する", "Ask about a session on LINE"), ghost = false } = Astro.props;
 ---
 <a class:list={["button", "nb-line", ghost && "button--ghost"]} href={siteLinks.line} target="_blank" rel="noreferrer" data-nb-plan={plan} data-nb-placement={placement}>{label}<span aria-hidden="true"> ↗</span></a>
 <script>

@@ -2,7 +2,8 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-import { siteContent } from "../data/siteContent";
+import { languagePair, localeFromPath, localize } from "../data/locales";
+import { getSiteContent } from "../data/siteContent";
 
 interface Props {
   title?: string;
@@ -14,17 +15,30 @@ interface Props {
   imageHeight?: number;
 }
 
+const locale = localeFromPath(Astro.url.pathname);
+const t = localize(locale);
+const siteContent = getSiteContent(locale);
 const {
   title = siteContent.meta.title,
   description = siteContent.meta.description,
   image = "/ogp/asaka-photography-og.jpg",
   noindex = false,
-  imageAlt = "夕日のすすき野で寄り添う新郎新婦の写真",
+  imageAlt = t("夕日のすすき野で寄り添う新郎新婦の写真", "A wedding couple standing close in silver grass at sunset"),
   imageWidth,
   imageHeight,
 } = Astro.props;
 const configuredSite = Astro.site;
 const canonicalUrl = new URL(Astro.url.pathname, configuredSite).toString();
+const pair = noindex ? undefined : languagePair(Astro.url.pathname);
+const ogLocale = locale === "en" ? "en_US" : "ja_JP";
+const pageSchema = pair && JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: canonicalUrl,
+  inLanguage: locale,
+  name: title,
+  description,
+}).replaceAll("<", "\\u003c");
 const ogImageUrl = new URL(image, configuredSite).toString();
 const clarityProjectId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID;
 const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "G-KCDDX4Y6VP";
@@ -33,7 +47,7 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,6 +56,13 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
     {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
     <link rel="canonical" href={canonicalUrl} />
+    {pair && <>
+      <link rel="alternate" hreflang="ja" href={new URL(pair.ja, configuredSite).href} />
+      <link rel="alternate" hreflang="en" href={new URL(pair.en, configuredSite).href} />
+    </>}
+    {pageSchema && <script is:inline type="application/ld+json" set:html={pageSchema} />}
+    <meta property="og:locale" content={ogLocale} />
+    {pair && <meta property="og:locale:alternate" content={locale === "en" ? "ja_JP" : "en_US"} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -169,7 +190,7 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
         ['[aria-labelledby="not-found-title"]', "not_found", "general", "not_selected"],
       ] as const;
 
-      document.querySelectorAll<HTMLAnchorElement>('a[href^="https://lin.ee/"]').forEach((link) => {
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="https://lin.ee/"]:not([data-nb-plan])').forEach((link) => {
         const context = lineContexts.find(([selector]) => link.closest(selector));
         if (!context) return;
         const [, placement, genre, plan] = context;

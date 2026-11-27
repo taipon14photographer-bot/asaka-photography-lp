@@ -1,17 +1,21 @@
 ---
-import { commonFaq } from "../../data/newborn";
+import { localeFromPath, localize, localizedHref } from "../../data/locales";
+import { getNewbornFaq } from "../../data/newborn";
 import LineLink from "./LineLink.astro";
 interface Props { kind: "overview" | "lifestyle" | "art"; }
+const locale = localeFromPath(Astro.url.pathname);
+const t = localize(locale);
+const hrefFor = (href: string) => localizedHref(locale, href);
 const { kind } = Astro.props;
 const specific = kind === "art" ? [
-  { q: "ArtとStoryは、何が違いますか？", a: "Artはおくるみや小物を使った作品が中心で、家族・兄弟写真も含みます。StoryはArtに加え、抱っこや家族のふれあい、ご自宅で過ごす場面まで幅広く残すプランです。授乳・沐浴などはご希望と当日の様子に応じます。" },
-  { q: "希望のポーズや小物は相談できますか？", a: "おくるみ・カゴ・クッションなど、ご希望の雰囲気を事前に伺います。赤ちゃんの姿勢や身体の支持に配慮し、当日の様子に合わせて内容を調整します。" },
+  { q: t("ArtとStoryは、何が違いますか？", "What’s the difference between Art and Story?"), a: t("Artはおくるみや小物を使った作品が中心で、家族・兄弟写真も含みます。StoryはArtに加え、抱っこや家族のふれあい、ご自宅で過ごす場面まで幅広く残すプランです。授乳・沐浴などはご希望と当日の様子に応じます。", "Art focuses on styled portraits with wraps and props, and includes family and sibling photos. Story adds cuddles, family interactions and everyday moments at home. Feeding and bathing can be included on request, depending on how the day goes.") },
+  { q: t("希望のポーズや小物は相談できますか？", "Can we talk about particular poses or props?"), a: t("おくるみ・カゴ・クッションなど、ご希望の雰囲気を事前に伺います。赤ちゃんの姿勢や身体の支持に配慮し、当日の様子に合わせて内容を調整します。", "Yes. We can talk beforehand about the look you like, including wraps, baskets or cushions. I’ll keep your baby supported and adapt the session to how they’re doing.") },
 ] : kind === "lifestyle" ? [
-  { q: "おくるみなどのArt作品も一緒に残せますか？", a: "Art作品と自然な家族のふれあいの両方をご希望の場合は、Newborn Storyをご案内しています。残したい場面をLINEで教えてください。" },
+  { q: t("おくるみなどのArt作品も一緒に残せますか？", "Can we also have styled portraits, such as photos with a wrap?"), a: t("Art作品と自然な家族のふれあいの両方をご希望の場合は、Newborn Storyをご案内しています。残したい場面をLINEで教えてください。", "Newborn Story is the option for both styled Art portraits and natural family moments. Tell me what you’d like to remember on LINE.") },
 ] : [
-  { q: "Lifestyle・Art・Storyは、どう選べばよいですか？", a: "自然な家族の写真が中心ならLifestyle、おくるみや小物を使う作品が中心ならArtが目安です。Art作品に加え、抱っこや日常の場面まで幅広く残すならStory。Artにも家族・兄弟写真を含むため、ご家族と写れるかだけでなく、残したい場面からお選びいただけます。" },
+  { q: t("Lifestyle・Art・Storyは、どう選べばよいですか？", "How do we choose between Lifestyle, Art and Story?"), a: t("自然な家族の写真が中心ならLifestyle、おくるみや小物を使う作品が中心ならArtが目安です。Art作品に加え、抱っこや日常の場面まで幅広く残すならStory。Artにも家族・兄弟写真を含むため、ご家族と写れるかだけでなく、残したい場面からお選びいただけます。", "Choose Lifestyle for natural family photos, Art for styled portraits with wraps and props, or Story for a mix of styled portraits and everyday moments at home. Art also includes family and sibling photos. Think about which moments matter most to you.") },
 ];
 const plan = kind === "overview" ? "not_selected" : `${kind}_newborn`;
 ---
-<section class="nb-section nb-faq" id="faq" aria-labelledby="faq-title"><div class="nb-inner nb-reading"><div class="nb-heading"><p class="eyebrow">FAQ</p><h2 id="faq-title">撮影前の、気になること。</h2></div>{[...specific,...commonFaq].map(faq => <details><summary>{faq.q}</summary><p>{faq.a}</p></details>)}<a class="text-link" href="/faq/">そのほかのよくある質問 →</a></div></section>
-<section class="nb-section nb-contact" aria-labelledby="newborn-contact-title"><div class="nb-inner"><p class="eyebrow">Let’s talk</p><h2 id="newborn-contact-title">まだ決まっていないことから、<br />お話ししませんか。</h2><p>出産予定日、お住まいの地域、気になっている写真。<br />今わかることだけ、LINEで教えてください。</p><LineLink plan={plan} /><p class="nb-small">相談だけでも大丈夫です。すぐに予約を決める必要はありません。</p></div></section>
+<section class="nb-section nb-faq" id="faq" aria-labelledby="faq-title"><div class="nb-inner nb-reading"><div class="nb-heading"><p class="eyebrow">FAQ</p><h2 id="faq-title">{t("撮影前の、気になること。", "Before your newborn session")}</h2></div>{[...specific,...getNewbornFaq(locale)].map(faq => <details><summary>{faq.q}</summary><p>{faq.a}</p></details>)}<a class="text-link" href={hrefFor("/faq/")}>{t("そのほかのよくある質問 →", "More frequently asked questions →")}</a></div></section>
+<section class="nb-section nb-contact" aria-labelledby="newborn-contact-title"><div class="nb-inner"><p class="eyebrow">Let’s talk</p><h2 id="newborn-contact-title">{locale === "en" ? "Let’s talk through what you have in mind." : <>まだ決まっていないことから、<br />お話ししませんか。</>}</h2><p>{locale === "en" ? "Send what you know on LINE, such as your due date, where you live and the kinds of photos you like." : <>出産予定日、お住まいの地域、気になっている写真。<br />今わかることだけ、LINEで教えてください。</>}</p><LineLink plan={plan} /><p class="nb-small">{t("相談だけでも大丈夫です。すぐに予約を決める必要はありません。", "You’re welcome to ask questions before deciding whether to book.")}</p></div></section>

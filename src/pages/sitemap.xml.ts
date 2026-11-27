@@ -1,6 +1,8 @@
-import { newbornBuild, newbornPublicPaths } from "../data/newbornBuild";
+import { indexablePaths, localizedHref } from "../data/locales";
+import { newbornBuild } from "../data/newbornBuild";
 const siteUrl = import.meta.env.SITE;
-const pages = ["/", "/about/", "/works/", "/price/", "/flow/", "/faq/", ...(newbornBuild.releaseCandidate ? newbornPublicPaths : [])];
+const englishPaths = indexablePaths.filter((path) => !newbornBuild.review || path !== "/price/");
+const pages = [...indexablePaths, ...englishPaths.map((path) => localizedHref("en", path))];
 
 const xmlEscape = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");

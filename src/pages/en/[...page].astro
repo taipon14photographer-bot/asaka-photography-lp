@@ -1,0 +1,24 @@
+---
+import Home from "../index.astro";
+import About from "../about.astro";
+import Works from "../works.astro";
+import Price from "../price.astro";
+import Flow from "../flow.astro";
+import FAQ from "../faq.astro";
+import NewbornPage from "../../components/newborn/NewbornPage.astro";
+import { localizedPaths } from "../../data/locales";
+
+export function getStaticPaths() {
+  return localizedPaths.map((path) => ({
+    params: { page: path.slice(1, -1) || undefined },
+  }));
+}
+
+const pages = { "": Home, about: About, works: Works, price: Price, flow: Flow, faq: FAQ };
+const newbornKinds = { newborn: "overview", "newborn/lifestyle": "lifestyle", "newborn/art": "art" } as const;
+const page = Astro.params.page ?? "";
+const Page = pages[page as keyof typeof pages];
+const kind = newbornKinds[page as keyof typeof newbornKinds];
+if (!Page && !kind) throw new Error(`Missing English page template for ${page}`);
+---
+{Page ? <Page /> : <NewbornPage kind={kind} />}
