@@ -1,0 +1,123 @@
+.hero .hero__note--consultation {
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.hero__note--consultation span {
+  display: block;
+}
+
+.hero__note--below {
+  display: none;
+}
+
+.top-profile {
+  display: grid;
+  gap: 0.8rem 1.5rem;
+}
+
+.top-profile__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.top-profile__identity img {
+  width: clamp(5.5rem, 24vw, 7rem);
+  height: auto;
+  border-radius: 0.45rem;
+}
+
+.top-profile__role {
+  margin: 0;
+  color: var(--muted);
+  font: 0.8rem / 1.5 var(--sans);
+  white-space: nowrap;
+}
+
+.top-profile__name {
+  margin: 0.05rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.top-profile__copy p {
+  margin: 0;
+}
+
+.top-profile__copy p + p {
+  margin-top: 0.4rem;
+}
+
+.top-prices {
+  max-width: 42rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.top-prices__list {
+  display: grid;
+  margin: 0;
+}
+
+.top-prices__list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.top-prices__list dt {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.top-prices__list dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.top-prices__note {
+  margin: 0.75rem 0 0;
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 719px) {
+  .top-profile__copy p:first-child {
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 720px) {
+  .hero .hero__note--consultation {
+    display: none;
+  }
+
+  .hero__note--below {
+    display: block;
+    padding: 0.5rem clamp(2rem, 7vw, 6rem);
+    background: var(--ivory);
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .top-profile {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .top-prices__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 4vw, 2.5rem);
+  }
+}

@@ -4,13 +4,32 @@ import mobileHero from "../assets/photos/hero/susuki-sunset-mobile.jpg";
 import { localeFromPath, localizedHref, localize } from "../data/locales";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { newbornBuild } from "../data/newbornBuild";
-import { getSiteContent, siteLinks } from "../data/siteContent";
+import { getPricingContent, getSiteContent, siteLinks } from "../data/siteContent";
+import conversionStyles from "../styles/top-conversion.css?raw";
 
 const locale = localeFromPath(Astro.url.pathname);
 const t = localize(locale);
 const hrefFor = (href: string) => localizedHref(locale, href);
 
 const { hero, works, about, voice, finalCta, social } = getSiteContent(locale);
+const consultationNote = [
+  t("日程や撮影場所が決まっていなくても、", "You’re welcome to get in touch"),
+  t("お気軽にご相談ください。", "before you have a date or location."),
+];
+const consultationSeparator = t("", " ");
+const { otherPlanCategories, weddingComparison } = getPricingContent(locale);
+const yen = (price: string) => Number(price.replace(/[^0-9]/g, ""));
+const homePrices = [
+  { label: t("Family / 七五三 / お宮参り", "Family / Shichi-Go-San / Omiyamairi"), plans: otherPlanCategories.find(({ key }) => key === "family")!.plans },
+  { label: "Maternity", plans: otherPlanCategories.find(({ key }) => key === "maternity")!.plans },
+  { label: "Wedding", plans: weddingComparison.plans },
+  { label: "Newborn", plans: otherPlanCategories.find(({ key }) => key === "newborn")!.plans },
+].map(({ label, plans }) => {
+  const prices = plans.map(({ price }) => price);
+  const lowest = prices.reduce((current, price) => yen(price) < yen(current) ? price : current);
+  return { label, price: prices.length > 1 ? t(`${lowest}〜`, `From ${lowest}`) : lowest };
+});
+
 const mobileHeroWebp = await getImage({
   src: mobileHero,
   widths: [480, 640, 960, 1280, 1600],
@@ -43,12 +62,13 @@ const mobileHeroWebp = await getImage({
     </div>
     <div class="hero__content">
       <div class="hero__actions">
-        <a class="button" href={siteLinks.line} target="_blank" rel="noreferrer">{t("LINEで撮影相談する", "Ask about a session on LINE")}</a>
+        <a class="button" href={siteLinks.line} target="_blank" rel="noreferrer">{t("LINEで撮影相談する", "Ask about a session on LINE")}</a><p class="hero__note hero__note--consultation">
+          {consultationNote.map((line, index) => <span>{line}{index === 0 ? consultationSeparator : ""}</span>)}
+        </p>
       </div>
     </div>
   </section>
-
-  <section class="section" aria-labelledby="top-works-title">
+  <p class="hero__note hero__note--below">{consultationNote.join(consultationSeparator)}</p><section class="section" aria-labelledby="top-works-title">
     <div class="section-head section-head--wide" data-animate="fade-up">
       <p class="section-kicker">Works</p>
       <h2 id="top-works-title">{works.title}</h2>
@@ -75,8 +95,18 @@ const mobileHeroWebp = await getImage({
     <div class="about-brief" data-animate="fade-up">
       <p class="section-kicker">About</p>
       <h2 id="top-about-title">{about.title}</h2>
-      <div class="section-copy">
-        {about.body.slice(0, 3).map((line) => <p>{line}</p>)}
+      <div class="top-profile">
+        <div class="top-profile__identity">
+          <Image src={about.image.src} alt={about.image.alt} width={240} height={160} loading="lazy" decoding="async" />
+          <div>
+            <p class="top-profile__role">{t("フォトグラファー", "Photographer")}</p>
+            <p class="top-profile__name">{t("朝香大樹", "Taiki Asaka")}</p>
+          </div>
+        </div>
+        <div class="top-profile__copy section-copy">
+          <p>{t("静岡・伊豆を中心に出張撮影をしています。看護師として働きながら、二人の子どもの父でもあります。", "I photograph on location, mainly in Shizuoka and Izu. I also work as a nurse and am a father of two.")}</p>
+          <p>{t("お二人やご家族のペースを大切に、必要なときにはそっと声をかけながら、その日らしい表情やご家族の空気まで写真に残します。", "I’ll go at your pace and offer gentle guidance when it helps. I want the photos to capture your expressions and what it felt like to be together that day.")}</p>
+        </div>
       </div>
       <a class="button button--ghost" href={hrefFor("/about/")}>{t("撮影への考え方を見る", "Read about my approach")}</a>
     </div>
@@ -120,7 +150,18 @@ const mobileHeroWebp = await getImage({
       <h2 id="top-price-title" class="balanced-heading mobile-line-break">
         <span>{t("プランと料金を、", "Compare plans ")}</span><span>{t("先に確認できます。", "and pricing.")}</span>
       </h2>
-      <p class="lead">{t("Weddingは比較表で、Maternity / Newborn / Familyも料金ページにまとめています。", "Compare wedding plans or see what’s included in maternity, newborn and family sessions.")}</p>
+      {locale === "en" && <p class="lead">Compare wedding plans or see what’s included in maternity, newborn and family sessions.</p>}<div class="top-prices">
+        <style is:inline set:html={conversionStyles} />
+        <dl class="top-prices__list">
+          {homePrices.map(({ label, price }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{price}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="top-prices__note">{t("表示料金はすべて税込です。撮影場所や内容により、別途費用がかかる場合があります。", "All prices include tax. Additional fees may apply depending on the location and session details.")}</p>
+      </div>
       <a class="button" href={hrefFor("/price/")}>{t("プランと料金を確認する", "See plans and pricing")}</a>
     </div>
   </section>
