@@ -11,7 +11,7 @@ const { additionalCosts, options, otherPlanCategories, weddingComparison, newbor
 const newbornPages: Record<string, string> = { "lifestyle-newborn": "/newborn/lifestyle/", "art-newborn": "/newborn/art/", "newborn-story": "/newborn/#story" };
 ---
 
-<BaseLayout noindex={newbornBuild.review} title={t("Price | ASAKA Photography", "Photography Packages & Pricing | ASAKA Photography")} description={t("静岡・伊豆を中心としたASAKA Photographyの出張撮影料金。前撮り、マタニティフォト、ニューボーンフォト、家族写真のプランを確認できます。", "Compare pre-wedding, maternity, newborn and family photography packages in Shizuoka and Izu. See prices in JPY, session lengths and what’s included.")}>
+<BaseLayout noindex={newbornBuild.review} title={t("料金プラン | 静岡・伊豆の出張撮影 ASAKA Photography", "Photography Packages & Pricing | ASAKA Photography")} description={t("静岡・伊豆を中心としたASAKA Photographyの出張撮影料金。前撮り、マタニティフォト、ニューボーンフォト、家族写真のプランを確認できます。", "Compare pre-wedding, maternity, newborn and family photography packages in Shizuoka and Izu. See prices in JPY, session lengths and what’s included.")}>
   <section class="page-hero" aria-labelledby="price-title">
     <div class="page-hero__copy">
       <p class="eyebrow">Price</p>
@@ -76,7 +76,7 @@ const newbornPages: Record<string, string> = { "lifestyle-newborn": "/newborn/li
     </div>
     <div class="pricing-notes">
       <p>{t("撮影時間には移動・衣装チェンジを含みます。", "Session time includes travel between locations and outfit changes.")}</p>
-      <p>{t("A3プリントは標準付属ではなく、全プランでオプションです。", "An A3 print is available as a paid add-on with any wedding package.")}</p>
+      <p>{t("A3プリントは標準には含まれません。全プランでオプション（1枚3,300円）として追加できます。", "A3 prints aren’t included as standard, but you can add them to any package (JPY 3,300 per print).")}</p>
     </div>
   </section>
 

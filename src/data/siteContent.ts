@@ -328,7 +328,7 @@ export function getSiteContent(locale: Locale) {
         {
           question: t("写真掲載は必須ですか？", "Do I have to agree to my photos being shared publicly?"),
           answer:
-            t("必須ではありません。InstagramやLPへの掲載は、事前に掲載可否を確認し、許可をいただいたお写真のみ使用します。掲載不可の場合も問題ありません。", "Sharing is optional. I only use photos on Instagram or this website with your permission. You’re welcome to keep your photos private."),
+            t("必須ではありません。Instagramやこのホームページへの掲載は、事前に掲載可否を確認し、許可をいただいたお写真のみ使用します。掲載不可の場合も問題ありません。", "Sharing is optional. I only use photos on Instagram or this website with your permission. You’re welcome to keep your photos private."),
         },
         {
           question: t("予約前にLINE相談だけでもできますか？", "Can I ask questions on LINE before booking?"),
