@@ -323,7 +323,7 @@ export function getSiteContent(locale: Locale) {
         {
           question: t("支払い方法はどうなりますか？", "How do I pay?"),
           answer:
-            t("撮影当日に現金、または撮影後に銀行振込でお願いしています。詳しいお支払い方法は、ご予約内容が決まったあとにLINEでご案内します。", "You can pay in cash on the day, by bank transfer after the session, or by PayPal. I’ll send the details on LINE once your booking is confirmed."),
+            t("撮影当日に現金、または撮影後1週間以内に銀行振込でお願いしています（振込手数料はお客様のご負担となります）。詳しいお支払い方法は、ご予約内容が決まったあとにLINEでご案内します。", "You can pay in cash on the day, by bank transfer within one week after the session (please cover any transfer fees), or by PayPal. I’ll send the details on LINE once your booking is confirmed."),
         },
         {
           question: t("キャンセルや日程変更はできますか？", "Can I reschedule or cancel?"),
