@@ -323,7 +323,12 @@ export function getSiteContent(locale: Locale) {
         {
           question: t("支払い方法はどうなりますか？", "How do I pay?"),
           answer:
-            t("お支払い方法やタイミングは、ご予約内容が決まったあとにLINEでご案内します。分からないことがあれば、予約前の相談時点で聞いていただいて大丈夫です。", "I’ll explain how and when to pay on LINE once the details of your booking are settled. You’re welcome to ask about payment before booking."),
+            t("撮影当日に現金、または撮影後に銀行振込でお願いしています。詳しいお支払い方法は、ご予約内容が決まったあとにLINEでご案内します。", "You can pay in cash on the day, by bank transfer after the session, or by PayPal. I’ll send the details on LINE once your booking is confirmed."),
+        },
+        {
+          question: t("キャンセルや日程変更はできますか？", "Can I reschedule or cancel?"),
+          answer:
+            t("できます。予約金・キャンセル料はいただいていません。日程変更やキャンセルの際は、お早めにLINEでご連絡ください。", "Yes. There’s no deposit and no cancellation fee. If you need to reschedule or cancel, please let me know on LINE or Instagram as soon as you can."),
         },
         {
           question: t("写真掲載は必須ですか？", "Do I have to agree to my photos being shared publicly?"),
