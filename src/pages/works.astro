@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { localeFromPath, localizedHref, localize } from "../data/locales";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -251,8 +251,8 @@ const gallerySections = [
     images: pickImages(familyModules, [
       {
         name: "02-day-camp-139.jpg",
-        alt: t("子どもが笑顔で走ってくる家族写真", "A smiling child running toward the camera"),
-        caption: t("走ってくる足音まで、思い出せるように。", "A photograph that brings back the sound of those footsteps."),
+        alt: t("紅葉の森で、たかいたかいに笑顔を見せる赤ちゃん", "A laughing baby lifted into the air among autumn trees"),
+        caption: t("はじけるような笑い声まで、思い出せるように。", "A photograph that brings back that burst of laughter."),
       },
       {
         name: "03-ena-224.jpg",
@@ -281,6 +281,19 @@ const gallerySections = [
 // Formal Works uses the approved A revision. Historical comparisons remain review-only.
 if (comparison) gallerySections.find(section => section.id === "newborn")!.images = comparison.images;
 const { works } = getSiteContent(locale);
+
+// Thumbnails are served at responsive sizes; the lightbox keeps the full-size image.
+const galleryWidths = [400, 640, 960, 1280, 1800];
+const featureSizes = "(min-width: 1060px) 980px, 92vw";
+const thumbSizes = "(min-width: 1060px) 480px, 46vw";
+const lightboxSources = new Map<ImageMetadata, string>();
+for (const section of gallerySections) {
+  for (const image of section.images) {
+    if (!lightboxSources.has(image.src)) {
+      lightboxSources.set(image.src, (await getImage({ src: image.src, format: "webp" })).src);
+    }
+  }
+}
 ---
 
 <BaseLayout noindex={Boolean(comparison)} title={t("撮影事例・ギャラリー | 静岡・伊豆の出張撮影 ASAKA Photography", "Photo Galleries | ASAKA Photography")} description={t("静岡・伊豆を中心とした出張撮影の作例。前撮り、マタニティフォト、ニューボーンフォト、お宮参り、七五三、家族写真をジャンル別にご覧いただけます。", "Browse real pre-wedding, maternity, newborn, shrine milestone and family photographs by ASAKA Photography, working mainly in Shizuoka and Izu.")}>
@@ -324,11 +337,14 @@ const { works } = getSiteContent(locale);
                 type="button"
                 data-lightbox-trigger
                 data-lightbox-caption={image.caption}
+                data-lightbox-full={lightboxSources.get(image.src)}
                 aria-label={t(`${image.caption}を拡大表示`, `Enlarge photo: ${image.alt}`)}
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
+                  widths={galleryWidths}
+                  sizes={imageIndex === 0 ? featureSizes : thumbSizes}
                   loading={sectionIndex === 0 && imageIndex < 2 ? "eager" : "lazy"}
                   decoding="async"
                 />
@@ -397,7 +413,7 @@ const { works } = getSiteContent(locale);
           return;
         }
 
-        lightboxImage.src = sourceImage.currentSrc || sourceImage.src;
+        lightboxImage.src = triggers[currentIndex].dataset.lightboxFull || sourceImage.currentSrc || sourceImage.src;
         lightboxImage.alt = sourceImage.alt;
         caption.textContent = triggers[currentIndex].dataset.lightboxCaption || sourceImage.alt;
       };

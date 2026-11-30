@@ -21,11 +21,11 @@ const siteContent = getSiteContent(locale);
 const {
   title = siteContent.meta.title,
   description = siteContent.meta.description,
-  image = "/ogp/asaka-photography-og.jpg",
+  image = "/ogp/asaka-photography-og-1200x630.jpg",
   noindex = false,
   imageAlt = t("夕日のすすき野で寄り添う新郎新婦の写真", "A wedding couple standing close in silver grass at sunset"),
-  imageWidth,
-  imageHeight,
+  imageWidth = Astro.props.image ? undefined : 1200,
+  imageHeight = Astro.props.image ? undefined : 630,
 } = Astro.props;
 const configuredSite = Astro.site;
 const canonicalUrl = new URL(Astro.url.pathname, configuredSite).toString();
