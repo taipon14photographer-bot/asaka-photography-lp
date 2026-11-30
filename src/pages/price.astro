@@ -11,7 +11,7 @@ const { additionalCosts, options, otherPlanCategories, weddingComparison, newbor
 const newbornPages: Record<string, string> = { "lifestyle-newborn": "/newborn/lifestyle/", "art-newborn": "/newborn/art/", "newborn-story": "/newborn/#story" };
 ---
 
-<BaseLayout noindex={newbornBuild.review} title={t("Price | ASAKA Photography", "Photography Packages & Pricing | ASAKA Photography")} description={t("静岡・伊豆を中心としたASAKA Photographyの出張撮影料金。前撮り、マタニティフォト、ニューボーンフォト、家族写真のプランを確認できます。", "Compare pre-wedding, maternity, newborn and family photography packages in Shizuoka and Izu. See prices in JPY, session lengths and what’s included.")}>
+<BaseLayout noindex={newbornBuild.review} title={t("料金プラン | 静岡・伊豆の出張撮影 ASAKA Photography", "Photography Packages & Pricing | ASAKA Photography")} description={t("静岡・伊豆を中心としたASAKA Photographyの出張撮影料金。前撮り、マタニティフォト、ニューボーンフォト、家族写真のプランを確認できます。", "Compare pre-wedding, maternity, newborn and family photography packages in Shizuoka and Izu. See prices in JPY, session lengths and what’s included.")}>
   <section class="page-hero" aria-labelledby="price-title">
     <div class="page-hero__copy">
       <p class="eyebrow">Price</p>
@@ -76,7 +76,7 @@ const newbornPages: Record<string, string> = { "lifestyle-newborn": "/newborn/li
     </div>
     <div class="pricing-notes">
       <p>{t("撮影時間には移動・衣装チェンジを含みます。", "Session time includes travel between locations and outfit changes.")}</p>
-      <p>{t("A3プリントは標準付属ではなく、全プランでオプションです。", "An A3 print is available as a paid add-on with any wedding package.")}</p>
+      <p>{t("A3プリントは標準には含まれません。全プランでオプション（1枚3,300円）として追加できます。", "A3 prints aren’t included as standard, but you can add them to any package (JPY 3,300 per print).")}</p>
     </div>
   </section>
 
@@ -156,6 +156,11 @@ const newbornPages: Record<string, string> = { "lifestyle-newborn": "/newborn/li
         <p>Photography permit coordination may be available for an additional fee. All costs will be confirmed in advance.</p>
       )}
       <a class="button button--ghost" href={siteLinks.line} target="_blank" rel="noreferrer">{t("撮影場所と費用をLINEで相談する", "Ask about locations and fees on LINE")}</a>
+    </div>
+    <div class="option-card pricing-costs" id="payment">
+      <h3>{t("お支払い・キャンセルについて", "Payment and cancellations")}</h3>
+      <p>{t("お支払いは、撮影当日に現金、または撮影後1週間以内に銀行振込でお願いしています（振込手数料はお客様のご負担となります）。", "You can pay in cash on the day, by bank transfer within one week after the session (please cover any transfer fees), or by PayPal.")}</p>
+      <p>{t("予約金・キャンセル料はいただいていません。日程変更やキャンセルの際は、お早めにLINEでご連絡ください。", "There’s no deposit and no cancellation fee. If you need to reschedule or cancel, please let me know on LINE or Instagram as soon as you can.")}</p>
     </div>
   </section>
 
