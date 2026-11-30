@@ -520,7 +520,7 @@ export function getPricingContent(locale: Locale) {
   const additionalCosts = {
     guestPaid: [t("撮影許可料", "Photography permit fees"), t("施設使用料", "Venue fees"), t("入場料", "Admission fees"), t("撮影場所で発生する駐車場代", "Parking fees at the session location")],
     travel: t("遠方への出張費は、撮影場所に応じて事前にご案内します。", "Travel fees for longer journeys depend on the session location and will be communicated in advance."),
-    note: t("追加費用は撮影料金とは別にゲストのご負担となります。予約前に、必要な費用を分かりやすくご案内します。", "Guests cover the costs below separately from the session fee. I’ll let you know about any applicable charges before you book."),
+    note: t("追加費用は撮影料金とは別に、お客様のご負担となります。予約前に、必要な費用を分かりやすくご案内します。", "The following costs aren’t included in the session fee and are paid separately. I’ll let you know about any applicable charges before you book."),
   };
 
   const options = [
