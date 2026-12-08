@@ -5,7 +5,7 @@ import mobileHero from "../assets/photos/hero/susuki-sunset-mobile.jpg";
 import { localeFromPath, localizedHref, localize } from "../data/locales";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { newbornBuild } from "../data/newbornBuild";
-import { getPricingContent, getSiteContent, siteLinks } from "../data/siteContent";
+import { getPricingContent, getServiceAreaText, getSiteContent, serviceAreas, siteLinks } from "../data/siteContent";
 import conversionStyles from "../styles/top-conversion.css?raw";
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -40,8 +40,13 @@ const businessSchema = {
   image: new URL("/ogp/asaka-photography-og-1200x630.jpg", Astro.site).href,
   description: getSiteContent(locale).meta.description,
   areaServed: [
-    { "@type": "AdministrativeArea", name: t("静岡県", "Shizuoka Prefecture") },
     { "@type": "Place", name: t("伊豆", "Izu") },
+    ...serviceAreas.flatMap(({ prefecture, places }) =>
+      places.map((place) => ({
+        "@type": "City",
+        name: t(place.ja, place.en),
+        containedInPlace: { "@type": "AdministrativeArea", name: t(prefecture.ja.replace("の一部", ""), prefecture.en.replace("parts of ", "")) },
+      }))),
   ],
   priceRange: `JPY ${lowestPrice.toLocaleString("en-US")}〜`,
   currenciesAccepted: "JPY",
@@ -110,6 +115,7 @@ const desktopHeroWebp = await getImage({
       <h2 id="top-works-title">{works.title}</h2>
       <p class="lead">{works.body}</p>
       {locale === "en" && <p>On-location photography in Shizuoka and Izu, Japan. You’re welcome to ask about Yamanashi or Kanagawa, too.</p>}
+      <p>{getServiceAreaText(locale)}</p>
     </div>
     <div class="page-card-grid works-digest">
       {
