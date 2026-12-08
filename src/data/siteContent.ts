@@ -84,7 +84,7 @@ export function getSiteContent(locale: Locale) {
       title: t("はじめての撮影でも、安心して任せられたという声をいただいています。", "Kind words from my clients"),
       body:
         t("写真の仕上がりだけでなく、相談のしやすさ、当日の声かけ、家族への配慮まで評価していただくことが多いです。", "Clients often tell me they appreciated how easy it was to talk things through, the guidance on the day and the care shown to their families."),
-      note: t("※いただいた口コミをもとに、内容が伝わりやすいよう一部要約しています。", "Translated and adapted from the client feedback summaries on the Japanese site."),
+      note: t("※いただいた口コミをもとに、内容が伝わりやすいよう一部要約しています。", "Summarized from feedback shared by clients, and translated from Japanese."),
       cta: {
         title: t("撮影がはじめてでも大丈夫です。", "First time having photos taken?"),
         body: t("気になることから、LINEでご相談ください。", "Tell me what’s on your mind on LINE."),
