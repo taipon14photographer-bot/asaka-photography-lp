@@ -322,7 +322,7 @@ export function getSiteContent(locale: Locale) {
         {
           question: t("交通費はかかりますか？", "Are there travel fees?"),
           answer:
-            t("静岡東部・伊豆エリアは対応しやすいエリアです。山梨・神奈川方面の撮影もご相談いただけます。撮影場所によっては交通費が発生する場合がありますので、場所が決まっている場合も未定の場合も、LINEでお気軽にご相談ください。", "Eastern Shizuoka and Izu are the easiest areas for me to reach. You’re also welcome to ask about Yamanashi and Kanagawa. A travel fee may apply depending on the location. Feel free to ask on LINE at any stage."),
+            t("主な撮影エリア（静岡県のほぼ全域、山梨県の南部〜中部、神奈川県の一部）では、交通費はかかりません。それ以外の遠方は、撮影場所に応じて事前にご案内します。場所が決まっている場合も未定の場合も、LINEでお気軽にご相談ください。", "There’s no travel fee within my main areas (nearly all of Shizuoka Prefecture, southern to central Yamanashi and parts of Kanagawa). For locations farther away, I’ll let you know about any travel fee in advance, depending on the location. Feel free to ask on LINE at any stage."),
         },
         {
           question: t("撮影エリアはどこまで対応していますか？", "Where are sessions available?"),
@@ -547,7 +547,7 @@ export function getPricingContent(locale: Locale) {
 
   const additionalCosts = {
     guestPaid: [t("撮影許可料", "Photography permit fees"), t("施設使用料", "Venue fees"), t("入場料", "Admission fees"), t("撮影場所で発生する駐車場代", "Parking fees at the session location")],
-    travel: t("遠方への出張費は、撮影場所に応じて事前にご案内します。", "Travel fees for longer journeys depend on the session location and will be communicated in advance."),
+    travel: t("主な撮影エリア（静岡県のほぼ全域、山梨県の南部〜中部、神奈川県の一部）では、交通費はかかりません。それ以外の遠方は、撮影場所に応じて事前にご案内します。", "There’s no travel fee within my main areas (nearly all of Shizuoka Prefecture, southern to central Yamanashi and parts of Kanagawa). For locations farther away, any travel fee depends on the session location and will be communicated in advance."),
     note: t("追加費用は撮影料金とは別に、お客様のご負担となります。予約前に、必要な費用を分かりやすくご案内します。", "The following costs aren’t included in the session fee and are paid separately. I’ll let you know about any applicable charges before you book."),
   };
 
