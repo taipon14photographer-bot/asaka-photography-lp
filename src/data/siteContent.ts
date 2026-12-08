@@ -137,7 +137,7 @@ export function getSiteContent(locale: Locale) {
     works: {
       title: t("人生の節目を、写真でたどる。", "Life’s milestones, in photographs."),
       body:
-        t("WeddingからFamilyまで、人生の流れに沿って写真を並べています。気になる撮影ジャンルから、写真をご覧ください。", "From pre-wedding portraits to family days, browse the galleries for the moments you’d like to remember."),
+        t("前撮り・マタニティ・ニューボーンから、お宮参り・七五三・家族写真まで。人生の流れに沿って、出張撮影の写真を並べています。気になる撮影ジャンルから、ご覧ください。", "From pre-wedding portraits to family days, browse the galleries for the moments you’d like to remember."),
       preview: [
         {
           label: "Wedding",

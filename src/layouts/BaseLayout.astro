@@ -13,6 +13,7 @@ interface Props {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  structuredData?: Record<string, unknown>[];
 }
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -26,6 +27,7 @@ const {
   imageAlt = t("夕日のすすき野で寄り添う新郎新婦の写真", "A wedding couple standing close in silver grass at sunset"),
   imageWidth = Astro.props.image ? undefined : 1200,
   imageHeight = Astro.props.image ? undefined : 630,
+  structuredData = [],
 } = Astro.props;
 const configuredSite = Astro.site;
 const canonicalUrl = new URL(Astro.url.pathname, configuredSite).toString();
@@ -39,6 +41,38 @@ const pageSchema = pair && JSON.stringify({
   name: title,
   description,
 }).replaceAll("<", "\\u003c");
+const breadcrumbLabels: Record<string, string> = {
+  about: "About",
+  works: "Works",
+  price: "Price",
+  flow: "Flow",
+  faq: "FAQ",
+  newborn: "Newborn",
+  lifestyle: "Lifestyle",
+  art: "Art",
+};
+const pathSegments = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "").split("/").filter(Boolean);
+const breadcrumbItems = [
+  { name: t("ホーム", "Home"), path: locale === "en" ? "/en/" : "/" },
+  ...pathSegments.map((segment, index) => ({
+    name: breadcrumbLabels[segment] ?? segment,
+    path: (locale === "en" ? "/en/" : "/") + pathSegments.slice(0, index + 1).join("/") + "/",
+  })),
+];
+const breadcrumbSchema = pair && pathSegments.length > 0 && pathSegments.every((segment) => segment in breadcrumbLabels)
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbItems.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: new URL(item.path, configuredSite).href,
+      })),
+    }
+  : undefined;
+const extraSchemas = (pair ? [...(breadcrumbSchema ? [breadcrumbSchema] : []), ...structuredData] : [])
+  .map((schema) => JSON.stringify(schema).replaceAll("<", "\\u003c"));
 const ogImageUrl = new URL(image, configuredSite).toString();
 const clarityProjectId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID;
 const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "G-KCDDX4Y6VP";
@@ -61,6 +95,7 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
       <link rel="alternate" hreflang="en" href={new URL(pair.en, configuredSite).href} />
     </>}
     {pageSchema && <script is:inline type="application/ld+json" set:html={pageSchema} />}
+    {extraSchemas.map((schema) => <script is:inline type="application/ld+json" set:html={schema} />)}
     <meta property="og:locale" content={ogLocale} />
     {pair && <meta property="og:locale:alternate" content={locale === "en" ? "ja_JP" : "en_US"} />}
     <meta property="og:title" content={title} />
