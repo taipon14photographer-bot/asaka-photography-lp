@@ -1,10 +1,11 @@
 ---
 import { getImage, Image } from "astro:assets";
+import desktopHero from "../assets/photos/hero/susuki-sunset-desktop.webp";
 import mobileHero from "../assets/photos/hero/susuki-sunset-mobile.jpg";
 import { localeFromPath, localizedHref, localize } from "../data/locales";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { newbornBuild } from "../data/newbornBuild";
-import { getPricingContent, getSiteContent, siteLinks } from "../data/siteContent";
+import { getPricingContent, getServiceAreaText, getSiteContent, serviceAreas, siteLinks } from "../data/siteContent";
 import conversionStyles from "../styles/top-conversion.css?raw";
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -27,8 +28,41 @@ const homePrices = [
 ].map(({ label, plans }) => {
   const prices = plans.map(({ price }) => price);
   const lowest = prices.reduce((current, price) => yen(price) < yen(current) ? price : current);
-  return { label, price: prices.length > 1 ? t(`${lowest}〜`, `From ${lowest}`) : lowest };
+  return { label, plans, price: prices.length > 1 ? t(`${lowest}〜`, `From ${lowest}`) : lowest };
 });
+
+const lowestPrice = Math.min(...homePrices.flatMap(({ plans }) => plans.map(({ price }) => yen(price))));
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "ASAKA Photography",
+  url: new URL(hrefFor("/"), Astro.site).href,
+  image: new URL("/ogp/asaka-photography-og-1200x630.jpg", Astro.site).href,
+  description: getSiteContent(locale).meta.description,
+  areaServed: [
+    { "@type": "Place", name: t("伊豆", "Izu") },
+    ...serviceAreas.flatMap(({ prefecture, places }) =>
+      places.map((place) => ({
+        "@type": "City",
+        name: t(place.ja, place.en),
+        containedInPlace: { "@type": "AdministrativeArea", name: t(prefecture.ja.replace("の一部", ""), prefecture.en.replace("parts of ", "")) },
+      }))),
+  ],
+  priceRange: `JPY ${lowestPrice.toLocaleString("en-US")}〜`,
+  currenciesAccepted: "JPY",
+  founder: { "@type": "Person", name: t("朝香大樹", "Taiki Asaka"), jobTitle: t("フォトグラファー", "Photographer") },
+  sameAs: [siteLinks.instagram, siteLinks.note],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: t("撮影プラン", "Photography packages"),
+    itemListElement: homePrices.map(({ label, plans }) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: label },
+      priceCurrency: "JPY",
+      priceSpecification: { "@type": "PriceSpecification", minPrice: Math.min(...plans.map(({ price }) => yen(price))), priceCurrency: "JPY" },
+    })),
+  },
+};
 
 const mobileHeroWebp = await getImage({
   src: mobileHero,
@@ -36,14 +70,21 @@ const mobileHeroWebp = await getImage({
   format: "webp",
   quality: 92,
 });
+const desktopHeroWebp = await getImage({
+  src: desktopHero,
+  widths: [1200, 1800, 2400],
+  format: "webp",
+  quality: 82,
+});
 ---
 
-<BaseLayout>
+<BaseLayout structuredData={[businessSchema]}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__media">
       <picture>
         <source media="(max-width: 719px)" srcset={mobileHeroWebp.srcSet.attribute} sizes="100vw" type="image/webp" />
         <source media="(max-width: 719px)" srcset={hero.image.mobile} type="image/jpeg" />
+        <source media="(min-width: 720px)" srcset={desktopHeroWebp.srcSet.attribute} sizes="100vw" type="image/webp" />
         <img
           src={hero.image.desktop}
           alt={hero.image.alt}
@@ -74,6 +115,7 @@ const mobileHeroWebp = await getImage({
       <h2 id="top-works-title">{works.title}</h2>
       <p class="lead">{works.body}</p>
       {locale === "en" && <p>On-location photography in Shizuoka and Izu, Japan. You’re welcome to ask about Yamanashi or Kanagawa, too.</p>}
+      <p>{getServiceAreaText(locale)}</p>
     </div>
     <div class="page-card-grid works-digest">
       {
@@ -150,7 +192,7 @@ const mobileHeroWebp = await getImage({
       <h2 id="top-price-title" class="balanced-heading mobile-line-break">
         <span>{t("プランと料金を、", "Compare plans ")}</span><span>{t("先に確認できます。", "and pricing.")}</span>
       </h2>
-      {locale === "en" && <p class="lead">See what’s included in wedding, maternity, newborn and family sessions.</p>}<div class="top-prices">
+      <p class="lead">{t("前撮り・マタニティ・ニューボーン・家族写真などの撮影内容と料金の目安を、先に確認できます。", "See what’s included in wedding, maternity, newborn and family sessions.")}</p><div class="top-prices">
         <style is:inline set:html={conversionStyles} />
         <dl class="top-prices__list">
           {homePrices.map(({ label, price }) => (

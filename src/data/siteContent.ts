@@ -25,6 +25,34 @@ export const navItems = [
   { label: "FAQ", href: "/faq/" },
 ];
 
+export const serviceAreas = [
+  {
+    prefecture: { ja: "静岡県", en: "Shizuoka Prefecture" },
+    places: [
+      { ja: "下田市", en: "Shimoda" }, { ja: "伊東市", en: "Ito" }, { ja: "熱海市", en: "Atami" }, { ja: "伊豆の国市", en: "Izunokuni" },
+      { ja: "東伊豆町", en: "Higashiizu" }, { ja: "三島市", en: "Mishima" }, { ja: "沼津市", en: "Numazu" }, { ja: "御殿場市", en: "Gotemba" },
+      { ja: "小山町", en: "Oyama" }, { ja: "富士市", en: "Fuji" }, { ja: "富士宮市", en: "Fujinomiya" }, { ja: "静岡市", en: "Shizuoka City" },
+      { ja: "焼津市", en: "Yaizu" }, { ja: "牧之原市", en: "Makinohara" }, { ja: "浜松市", en: "Hamamatsu" },
+    ],
+  },
+  {
+    prefecture: { ja: "山梨県", en: "Yamanashi Prefecture" },
+    places: [{ ja: "富士河口湖町", en: "Fujikawaguchiko" }, { ja: "甲斐市", en: "Kai" }],
+  },
+  {
+    prefecture: { ja: "神奈川県の一部", en: "parts of Kanagawa Prefecture" },
+    places: [{ ja: "小田原市", en: "Odawara" }, { ja: "箱根町", en: "Hakone" }, { ja: "鎌倉市", en: "Kamakura" }],
+  },
+];
+
+export function getServiceAreaText(locale: Locale) {
+  const groups = serviceAreas.map(({ prefecture, places }) =>
+    locale === "en"
+      ? `${prefecture.en} (${places.map((place) => place.en).join(", ")} and more)`
+      : `${prefecture.ja}（${places.map((place) => place.ja).join("・")}など）`);
+  return locale === "en" ? `Main areas: ${groups.join(", ")}.` : `主な撮影エリアは、${groups.join("、")}です。`;
+}
+
 export function getSiteContent(locale: Locale) {
   const t = localize(locale);
   return {
@@ -137,7 +165,7 @@ export function getSiteContent(locale: Locale) {
     works: {
       title: t("人生の節目を、写真でたどる。", "Life’s milestones, in photographs."),
       body:
-        t("WeddingからFamilyまで、人生の流れに沿って写真を並べています。気になる撮影ジャンルから、写真をご覧ください。", "From pre-wedding portraits to family days, browse the galleries for the moments you’d like to remember."),
+        t("前撮り・マタニティ・ニューボーンから、お宮参り・七五三・家族写真まで。人生の流れに沿って、出張撮影の写真を並べています。気になる撮影ジャンルから、ご覧ください。", "From pre-wedding portraits to family days, browse the galleries for the moments you’d like to remember."),
       preview: [
         {
           label: "Wedding",
@@ -299,7 +327,7 @@ export function getSiteContent(locale: Locale) {
         {
           question: t("撮影エリアはどこまで対応していますか？", "Where are sessions available?"),
           answer:
-            t("静岡・伊豆を中心に出張撮影をしています。山梨・神奈川エリアも、日程や撮影内容に合わせてご相談いただけます。前撮り、お宮参り、七五三、マタニティフォト、ニューボーンフォトなど、まずは希望の場所をLINEで教えてください。", "I mainly photograph in Shizuoka and Izu. Sessions in Yamanashi and Kanagawa can be discussed depending on the date and type of shoot. Send me your preferred location on LINE."),
+            t(`静岡・伊豆を中心に出張撮影をしています。${getServiceAreaText("ja")}それ以外の地域も、日程や撮影内容に合わせてご相談いただけます。前撮り、お宮参り、七五三、マタニティフォト、ニューボーンフォトなど、まずは希望の場所をLINEで教えてください。`, `I mainly photograph in Shizuoka and Izu. ${getServiceAreaText("en")} Other locations can be discussed depending on the date and type of shoot. Send me your preferred location on LINE.`),
         },
         {
           question: t("納品枚数はどのくらいですか？", "How many photos will I receive?"),
