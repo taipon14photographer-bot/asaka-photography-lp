@@ -243,6 +243,23 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
           }
         });
       });
+
+      // Instagram DM links (ig.me) are tracked separately from line_click.
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="https://ig.me/"]').forEach((link) => {
+        const placement = link.closest(".cta-section") ? "page_end" : "other";
+
+        link.addEventListener("click", () => {
+          try {
+            analyticsWindow.gtag?.("event", "instagram_dm_click", {
+              page_path: window.location.pathname,
+              placement,
+              language: document.documentElement.lang,
+            });
+          } catch {
+            // Analytics must never interrupt the native Instagram link behavior.
+          }
+        });
+      });
     </script>
   </body>
 </html>
